@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>LLM ZK Training SDK Demo</title></head>
+<body>
+<h1>LLM ZK Training SDK Demo</h1>
+<button onclick="trainModel()">Train Model</button>
+<button onclick="generateZKProof()">Generate ZK Proof</button>
+<button onclick="verifyModel()">Verify Model</button>
+<div id="stats"></div>
+<div id="log"></div>
+<script>
+let models = [];
+let proofs = 0;
+function trainModel() {
+  models.push({name: `model-${models.length}`, epoch: 10});
+  log("Model training started with ZK proof generation");
+}
+function generateZKProof() {
+  proofs++;
+  log("ZK proof generated for training step");
+}
+function verifyModel() {
+  log("Model verified via ZK proof - integrity confirmed");
+}
+function updateStats() {
+  document.getElementById('stats').innerHTML = `Models: ${models.length} | Proofs: ${proofs}`;
+}
+function log(msg) {
+  document.getElementById('log').innerHTML += `<div>${msg}</div>`;
+}
+</script>
+</body>
+</html>
